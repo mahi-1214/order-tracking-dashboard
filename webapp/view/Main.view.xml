@@ -1,0 +1,157 @@
+<mvc:View
+    controllerName="com.ordertracking.project3.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+    xmlns:core="sap.ui.core">
+
+<f:DynamicPage id="dynamicPage">
+
+    <!-- HEADER -->
+    <f:title>
+        <f:DynamicPageTitle>
+            <f:heading>
+                <Title id="_IDGenTitle" text="Order Tracking Dashboard"/>
+            </f:heading>
+        </f:DynamicPageTitle>
+    </f:title>
+
+    <!-- CONTENT -->
+    <f:content>
+        <VBox id="_IDGenVBox" class="sapUiSmallMargin">
+
+            <!-- KPI TILES -->
+            <!-- KPI TILES -->
+<HBox id="_IDGenHBox" justifyContent="SpaceAround" class="sapUiMediumMarginBottom">
+
+    <GenericTile id="_IDGenGenericTile" header="Total Orders"
+        subheader="{= ${/orders} ? ${/orders}.length : 0 }"/>
+
+    <GenericTile id="_IDGenGenericTile1" header="Delivered"
+        subheader="{chart>/deliveredCount}"/>
+
+    <GenericTile id="_IDGenGenericTile2" header="Pending"
+        subheader="{chart>/pendingCount}"/>
+
+    <GenericTile id="_IDGenGenericTile3" header="Cancelled"
+        subheader="{chart>/cancelledCount}"/>
+
+</HBox>
+
+
+            <!-- FILTER -->
+            <HBox id="_IDGenHBox1" class="sapUiMediumMarginBottom">
+                <Label id="_IDGenLabel" text="Filter by Status:" class="sapUiSmallMarginEnd"/>
+                <Select id="statusFilter" change="onFilterChange">
+                    <items>
+                        <core:Item id="_IDGenItem" key="All" text="All"/>
+                        <core:Item id="_IDGenItem1" key="Delivered" text="Delivered"/>
+                        <core:Item id="_IDGenItem2" key="Pending" text="Pending"/>
+                        <core:Item id="_IDGenItem3" key="Processing" text="Processing"/>
+                        <core:Item id="_IDGenItem4" key="Shipped" text="Shipped"/>
+                        <core:Item id="_IDGenItem5" key="Cancelled" text="Cancelled"/>
+                    </items>
+                </Select>
+            </HBox>
+
+            <!-- PIE CHART -->
+            <viz:VizFrame
+                id="idPieChart"
+                vizType="pie"
+                width="100%"
+                height="400px"
+                uiConfig="{applicationSet:'fiori'}">
+
+                <viz:dataset>
+                    <viz.data:FlattenedDataset data="{chart>/chartData}">
+                        <viz.data:dimensions>
+                            <viz.data:DimensionDefinition
+                                name="Status"
+                                value="{chart>status}" />
+                        </viz.data:dimensions>
+                        <viz.data:measures>
+                            <viz.data:MeasureDefinition
+                                name="Count"
+                                value="{chart>count}" />
+                        </viz.data:measures>
+                    </viz.data:FlattenedDataset>
+                </viz:dataset>
+
+                <viz:feeds>
+                    <viz.feeds:FeedItem uid="size" type="Measure" values="Count"/>
+                    <viz.feeds:FeedItem uid="color" type="Dimension" values="Status"/>
+                </viz:feeds>
+
+            </viz:VizFrame>
+
+            <!-- COLUMN CHART -->
+            <viz:VizFrame
+                id="idColumnChart"
+                vizType="column"
+                width="100%"
+                height="400px"
+                uiConfig="{applicationSet:'fiori'}"
+                class="sapUiMediumMarginTop">
+
+                <viz:dataset>
+                    <viz.data:FlattenedDataset data="{chart>/amountData}">
+                        <viz.data:dimensions>
+                            <viz.data:DimensionDefinition
+                                name="Status"
+                                value="{chart>status}" />
+                        </viz.data:dimensions>
+                        <viz.data:measures>
+                            <viz.data:MeasureDefinition
+                                name="Total Amount"
+                                value="{chart>amount}" />
+                        </viz.data:measures>
+                    </viz.data:FlattenedDataset>
+                </viz:dataset>
+
+                <viz:feeds>
+                    <viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Total Amount"/>
+                    <viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Status"/>
+                </viz:feeds>
+
+            </viz:VizFrame>
+
+            <!-- TABLE -->
+            <Table
+                id="ordersTable"
+                items="{/orders}"
+                class="sapUiMediumMarginTop">
+
+                <columns>
+                    <Column><Text text="Order ID"/></Column>
+                    <Column><Text text="Customer"/></Column>
+                    <Column><Text text="Date"/></Column>
+                    <Column><Text text="Amount"/></Column>
+                    <Column><Text text="Status"/></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{orderId}"/>
+                            <Text text="{customer}"/>
+                            <Text text="{date}"/>
+                            <Text text="{amount}"/>
+                            <ObjectStatus
+    text="{status}"
+    state="{= ${status} === 'Delivered' ? 'Success' : ${status} === 'Pending' ? 'Warning' : ${status} === 'Processing' ? 'Information' : ${status} === 'Shipped' ? 'None' : 'Error' }"/>
+
+                        </cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+
+        </VBox>
+    </f:content>
+
+</f:DynamicPage>
+
+</mvc:View>

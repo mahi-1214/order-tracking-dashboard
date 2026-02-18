@@ -1,0 +1,39 @@
+{
+  "orders": [
+    { "orderId": "1001", "customer": "Dhanunjaya Reddy", "date": "2026-01-05", "amount": 25000, "status": "Delivered" },
+    { "orderId": "1002", "customer": "Mahipal Sharma", "date": "2026-01-07", "amount": 18000, "status": "Pending" },
+    { "orderId": "1003", "customer": "Amit Singh", "date": "2026-01-09", "amount": 32000, "status": "Cancelled" },
+    { "orderId": "1004", "customer": "Sneha Patel", "date": "2026-01-10", "amount": 22000, "status": "Delivered" },
+    { "orderId": "1005", "customer": "Reddy", "date": "2026-01-12", "amount": 15000, "status": "Pending" },
+
+    { "orderId": "1006", "customer": "Anjali Mehta", "date": "2026-01-14", "amount": 27500, "status": "Delivered" },
+    { "orderId": "1007", "customer": "Vikram Rao", "date": "2026-01-15", "amount": 19800, "status": "Processing" },
+    { "orderId": "1008", "customer": "Neha Gupta", "date": "2026-01-17", "amount": 30500, "status": "Shipped" },
+    { "orderId": "1009", "customer": "Karan Malhotra", "date": "2026-01-18", "amount": 42000, "status": "Delivered" },
+    { "orderId": "1010", "customer": "Pooja Nair", "date": "2026-01-20", "amount": 16700, "status": "Pending" },
+
+    { "orderId": "1011", "customer": "Sanjay Joshi", "date": "2026-01-21", "amount": 28900, "status": "Processing" },
+    { "orderId": "1012", "customer": "Meera Iyer", "date": "2026-01-23", "amount": 35000, "status": "Delivered" },
+    { "orderId": "1013", "customer": "Arjun Reddy", "date": "2026-01-25", "amount": 24000, "status": "Shipped" },
+    { "orderId": "1014", "customer": "Divya Kapoor", "date": "2026-01-26", "amount": 19500, "status": "Cancelled" },
+    { "orderId": "1015", "customer": "Rohit Sharma", "date": "2026-01-28", "amount": 38000, "status": "Delivered" },
+
+    { "orderId": "1016", "customer": "Nisha Yadav", "date": "2026-02-01", "amount": 21000, "status": "Pending" },
+    { "orderId": "1017", "customer": "Aditya Jain", "date": "2026-02-02", "amount": 33000, "status": "Delivered" },
+    { "orderId": "1018", "customer": "Kavita Mishra", "date": "2026-02-03", "amount": 17200, "status": "Processing" },
+    { "orderId": "1019", "customer": "Manish Tiwari", "date": "2026-02-04", "amount": 26000, "status": "Shipped" },
+    { "orderId": "1020", "customer": "Simran Kaur", "date": "2026-02-05", "amount": 31000, "status": "Delivered" },
+
+    { "orderId": "1021", "customer": "Harsh Vardhan", "date": "2026-02-06", "amount": 22500, "status": "Pending" },
+    { "orderId": "1022", "customer": "Tanvi Desai", "date": "2026-02-07", "amount": 29000, "status": "Shipped" },
+    { "orderId": "1023", "customer": "Yash Thakur", "date": "2026-02-08", "amount": 41000, "status": "Delivered" },
+    { "orderId": "1024", "customer": "Ayesha Khan", "date": "2026-02-09", "amount": 18500, "status": "Processing" },
+    { "orderId": "1025", "customer": "Deepak Choudhary", "date": "2026-02-10", "amount": 36000, "status": "Delivered" },
+
+    { "orderId": "1026", "customer": "Ishita Roy", "date": "2026-02-11", "amount": 20500, "status": "Cancelled" },
+    { "orderId": "1027", "customer": "Naveen Kumar", "date": "2026-02-12", "amount": 27000, "status": "Pending" },
+    { "orderId": "1028", "customer": "Shruti Menon", "date": "2026-02-13", "amount": 34000, "status": "Shipped" },
+    { "orderId": "1029", "customer": "Gaurav Bansal", "date": "2026-02-14", "amount": 29500, "status": "Processing" },
+    { "orderId": "1030", "customer": "Lakshmi Narayan", "date": "2026-02-15", "amount": 43000, "status": "Delivered" }
+  ]
+}

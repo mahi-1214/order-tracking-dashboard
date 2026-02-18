@@ -1,0 +1,111 @@
+{
+  "_version": "1.81.0",
+
+  "sap.app": {
+    "id": "com.ordertracking.project3",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "title": "Order Tracking Dashboard",
+    "description": "Order Tracking Dashboard with Charts"
+  },
+
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+
+  "sap.ui5": {
+
+    "rootView": {
+      "viewName": "com.ordertracking.project3.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+
+    "flexEnabled": true,
+
+    "dependencies": {
+      "minUI5Version": "1.144.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.viz": {}
+      }
+    },
+
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+
+    "models": {
+
+      "": {
+        "type": "sap.ui.model.json.JSONModel",
+    "uri": "model/orders.json",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay"
+        }
+      },
+
+      "chart": {
+        "type": "sap.ui.model.json.JSONModel",
+        "preload": true
+      },
+
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.ordertracking.project3.i18n.i18n"
+        }
+      }
+    },
+
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "viewType": "XML",
+        "viewPath": "com.ordertracking.project3.view",
+        "async": true,
+        "transition": "slide",
+        "clearControlAggregation": false
+      },
+
+      "routes": [
+        {
+          "name": "main",
+          "pattern": "",
+          "target": "main"
+        }
+      ],
+
+      "targets": {
+        "main": {
+          "viewName": "Main",
+          "viewId": "Main",
+          "viewLevel": 1
+        }
+      }
+    }
+  }
+}

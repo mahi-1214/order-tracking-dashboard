@@ -1,0 +1,8 @@
+<mvc:View
+    controllerName="com.ordertracking.project3.controller.App"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc">
+
+    <App id="app"/>
+
+</mvc:View>
